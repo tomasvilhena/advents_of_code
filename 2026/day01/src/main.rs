@@ -28,6 +28,21 @@ fn most_occurring(list: Vec<i32>) -> Vec<i32> {
   entries.iter().take(3).map(|x| *x.0).collect()
 }
 
+//for part 2 we use the same idea but we sort by ascending instead so we can collect the 3
+//less common ones
+fn least_occurring(list: Vec<i32>) -> Vec<i32> {
+  let mut counters: HashMap<i32, i32> = HashMap::new();
+
+  for value in list {
+    *counters.entry(value).or_insert(0) += 1;
+  }
+
+  let mut entries: Vec<_> = counters.iter().collect();
+
+  entries.sort_by(|a, b| a.1.cmp(b.1));
+  entries.iter().take(3).map(|x| *x.0).collect()
+}
+
 fn main() {
   // //Initial non optimal solution
   // let file_data = include_str!("../data.txt");
@@ -92,5 +107,9 @@ fn main() {
 
   //we then clal the function that identifies the 3 most ocurring ones and we iterate all 3 and use
   //the product function from rust to aquire the result of multiplying all 3 togheter
-  print!("{}", most_occurring(file_data).iter().product::<i32>());
+  println!(
+    "{}",
+    most_occurring(file_data.clone()).iter().product::<i32>()
+  );
+  print!("{}", least_occurring(file_data).iter().product::<i32>());
 }

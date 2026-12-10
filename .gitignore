@@ -6,3 +6,11 @@
 /2026/day01/.cargo/
 /2026/day01/**/.DS_Store
 /2026/day01/.gitignore
+/2026/day02/target
+/2026/day02/.git-data/
+/2026/day02/.githooks/
+/2026/day02/scripts/
+/2026/day02/.github/
+/2026/day02/.cargo/
+/2026/day02/**/.DS_Store
+/2026/day02/.gitignore
